@@ -37,20 +37,19 @@ class McpConfig(BaseModel):
             absolute_path.parent.mkdir(parents=True, exist_ok=True)
 
             if ask_confirm(
-                "Create file with Metabase MCP config example?",
+                "Enable Nao MCP server for AI assistant integration?",
                 default=True,
             ):
-                # Generate and write template with Metabase example
-                template = generate_metabase_template()
+                # Generate and write template with Nao MCP server
+                template = generate_default_template()
                 absolute_path.write_text(json.dumps(template, indent=2) + "\n")
 
                 UI.success(f"Created MCP config file: {absolute_path}")
-                UI.info("Remember to set these environment variables:")
-                UI.info("  - METABASE_URL")
-                UI.info("  - METABASE_API_KEY")
+                UI.info("Nao MCP server will connect to your local backend at http://localhost:5005")
+                UI.info("AI assistants like Claude can now query your data through natural language")
             else:
-                # Create default MCP configuration
-                template = generate_default_template()
+                # Create empty MCP configuration
+                template = {"mcpServers": {}}
                 absolute_path.write_text(json.dumps(template, indent=2) + "\n")
 
                 UI.success(f"Created empty MCP config file: {absolute_path}")

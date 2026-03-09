@@ -12,15 +12,26 @@ The Nao MCP Server wraps Nao's HTTP API and exposes tools that allow Claude to:
 
 ## Installation
 
+### Automatic (Recommended)
+
+When you run `nao init`, the CLI will automatically:
+1. Ask if you want to enable the Nao MCP server
+2. Generate an MCP configuration file at `./agent/mcps/mcp.json`
+3. Configure the server to connect to your local Nao backend
+
+Then you just need to build the MCP server:
+
 ```bash
 cd mcp-server
 npm install
 npm run build
 ```
 
-## Configuration
+The MCP configuration will be automatically created in your project's `agent/mcps/mcp.json` file.
 
-Add to your MCP settings file (e.g., `~/.config/claude/mcp_settings.json`):
+### Manual
+
+If you want to configure it manually, add to your MCP settings file (e.g., `~/.config/claude/mcp_settings.json`):
 
 ```json
 {
@@ -46,18 +57,30 @@ Add to your MCP settings file (e.g., `~/.config/claude/mcp_settings.json`):
 
 ## Usage
 
-Once configured, the MCP server starts automatically when you open a Claude Code session. You can then ask Claude data questions:
+### With Nao CLI
 
-```
-"Show me total sales by region"
-"What are the top 10 customers by revenue?"
-"How many orders were placed last month?"
-```
+1. Start your Nao backend:
+   ```bash
+   cd your-nao-project
+   nao chat
+   ```
 
-Claude will use the `nao_query` tool to send your question to Nao, which will:
-1. Generate the appropriate SQL
-2. Execute the query
+2. The Nao backend will be available at `http://localhost:5005`
+
+3. In your AI assistant (e.g., Claude Code with Agor), the MCP server will automatically connect and you can ask data questions:
+   ```
+   "Show me total sales by region"
+   "What are the top 10 customers by revenue?"
+   "How many orders were placed last month?"
+   ```
+
+### How It Works
+
+When you ask a data question, Claude will use the `nao_query` tool to send your question to Nao, which will:
+1. Generate the appropriate SQL based on your database schema
+2. Execute the query against your database
 3. Return results with a natural language answer
+4. Optionally include visualizations
 
 ## Available Tools
 

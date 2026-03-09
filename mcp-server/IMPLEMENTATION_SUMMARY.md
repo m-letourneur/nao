@@ -6,7 +6,7 @@ Implementation of Nao MCP Server successfully completed on 2026-03-09.
 
 ## What Was Built
 
-A Model Context Protocol server that wraps Nao's HTTP API, enabling AI assistants (Claude) to interact with Nao's analytics capabilities.
+A Model Context Protocol server that wraps Nao's HTTP API, enabling AI assistants (Claude) to interact with Nao's analytics capabilities. **Now integrated with the Nao CLI for seamless setup.**
 
 ### Core Components
 
@@ -31,6 +31,11 @@ A Model Context Protocol server that wraps Nao's HTTP API, enabling AI assistant
 5. **Utilities (`src/utils/`)**
    - Logger with configurable log levels
    - Error handling and custom error types
+
+6. **CLI Integration (`cli/nao_core/config/mcp/`)**
+   - Automatic MCP configuration during `nao init`
+   - Path auto-detection for MCP server
+   - User-friendly prompts and messaging
 
 ## Technical Details
 
@@ -71,19 +76,38 @@ mcp-server/
 
 ## Installation & Usage
 
-### 1. Install Dependencies
-```bash
-cd mcp-server
-npm install
-```
+### Automatic Setup (Recommended)
 
-### 2. Build
-```bash
-npm run build
-```
+1. **Initialize Nao Project**
+   ```bash
+   nao init
+   # Answer "yes" when prompted about MCP server
+   ```
+   This automatically creates the MCP configuration at `./agent/mcps/mcp.json`
 
-### 3. Configure MCP Client
-Add to `~/.config/claude/mcp_settings.json`:
+2. **Build MCP Server**
+   ```bash
+   cd /path/to/nao/mcp-server
+   npm install
+   npm run build
+   ```
+
+3. **Start Nao Backend**
+   ```bash
+   cd your-nao-project
+   nao chat
+   ```
+
+4. **Use with Claude**
+   ```
+   User: "Show me total sales by region"
+   Claude: *uses nao_query tool*
+   Nao: *generates SQL, executes, returns results*
+   ```
+
+### Manual Setup (Alternative)
+
+If not using the CLI, add to `~/.config/claude/mcp_settings.json`:
 ```json
 {
   "mcpServers": {
@@ -91,18 +115,13 @@ Add to `~/.config/claude/mcp_settings.json`:
       "command": "node",
       "args": ["/path/to/nao/mcp-server/dist/index.js"],
       "env": {
-        "NAO_API_URL": "http://localhost:5005"
+        "NAO_API_URL": "http://localhost:5005",
+        "NAO_TIMEOUT": "30000",
+        "NAO_MCP_LOG_LEVEL": "info"
       }
     }
   }
 }
-```
-
-### 4. Use with Claude
-```
-User: "Show me total sales by region"
-Claude: *uses nao_query tool*
-Nao: *generates SQL, executes, returns results*
 ```
 
 ## Tool: nao_query
@@ -211,6 +230,7 @@ The MCP server calls these Nao backend endpoints:
 
 - [NAO_MCP_DESIGN.md](../NAO_MCP_DESIGN.md) - Architecture and design decisions
 - [README.md](./README.md) - User-facing documentation
+- [CLI_INTEGRATION.md](./CLI_INTEGRATION.md) - CLI integration guide
 - [mcp-settings.example.json](./mcp-settings.example.json) - Configuration example
 
 ## Success Criteria Met
@@ -223,6 +243,8 @@ The MCP server calls these Nao backend endpoints:
 ✅ Clean, documented code structure
 ✅ Build system configured and working
 ✅ Documentation complete
+✅ **CLI integration for automatic setup**
+✅ **Path auto-detection and configuration generation**
 
 ## Ready For
 
