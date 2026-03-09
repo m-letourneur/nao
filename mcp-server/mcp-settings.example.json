@@ -1,0 +1,13 @@
+{
+  "mcpServers": {
+    "nao": {
+      "command": "node",
+      "args": ["/absolute/path/to/nao/mcp-server/dist/index.js"],
+      "env": {
+        "NAO_API_URL": "http://localhost:5005",
+        "NAO_TIMEOUT": "30000",
+        "NAO_MCP_LOG_LEVEL": "info"
+      }
+    }
+  }
+}
