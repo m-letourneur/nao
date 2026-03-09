@@ -66,6 +66,7 @@
 		"fastify-raw-body": "^5.0.0",
 		"fastify-type-provider-zod": "^6.1.0",
 		"gray-matter": "^4.0.3",
+		"@modelcontextprotocol/sdk": "^1.0.4",
 		"mcporter": "^0.7.3",
 		"minimatch": "^10.1.1",
 		"nodemailer": "^7.0.13",

@@ -9,7 +9,9 @@ import { dirname, join } from 'path';
 import { fileURLToPath } from 'url';
 
 import { env } from './env';
+import { mcpServerManager } from './mcp-server/manager';
 import { ensureOrganizationSetup } from './queries/organization.queries';
+import { getDefaultProject } from './queries/project.queries';
 import { agentRoutes } from './routes/agent';
 import { authRoutes } from './routes/auth';
 import { chartRoutes } from './routes/chart';
@@ -145,7 +147,17 @@ export const startServer = async (opts: { port: number; host: string }) => {
 
 	posthog.capture(undefined, PostHogEvent.ServerStarted, { ...opts, address });
 
+	// Start MCP server if default project is available
+	const defaultProject = await getDefaultProject();
+	if (defaultProject) {
+		await mcpServerManager.start(defaultProject.id);
+		app.log.info(`MCP server started for project: ${defaultProject.id}`);
+	} else {
+		app.log.info('MCP server not started (no default project configured)');
+	}
+
 	const handleShutdown = async () => {
+		await mcpServerManager.stop();
 		await posthog.shutdown();
 		process.exit(0);
 	};
